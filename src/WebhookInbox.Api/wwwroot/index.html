@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment Webhook Inbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Payment Webhook Inbox</h1>
+    <p>Stores every Stripe and Razorpay webhook once, then builds payment state that does not depend on arrival order.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Send webhooks the way providers really do</h2>
+      <p>Each scenario sends signed events to this service. The payment state below should still come out right.</p>
+      <div class="buttons">
+        <button data-scenario="out-of-order">Out of order with a duplicate</button>
+        <button data-scenario="missed-webhook">Provider drops the final webhook</button>
+        <button data-scenario="refunds-reversed">Refunds arrive in reverse</button>
+        <button data-scenario="razorpay-duplicates">Razorpay duplicate capture</button>
+        <button data-scenario="poison">Malformed event</button>
+        <button id="sweep">Run provider sweep now</button>
+      </div>
+      <div id="log"></div>
+    </section>
+    <section class="panel">
+      <h2>Payments</h2>
+      <div id="payments"><p class="muted">No payments yet.</p></div>
+    </section>
+    <section class="panel">
+      <h2>Inbox</h2>
+      <div id="events"><p class="muted">No events yet.</p></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

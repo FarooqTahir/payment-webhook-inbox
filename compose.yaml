@@ -1,0 +1,10 @@
+services:
+  inbox:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - inbox-data:/data/inbox
+
+volumes:
+  inbox-data:
